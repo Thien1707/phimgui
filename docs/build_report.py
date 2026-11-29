@@ -100,6 +100,10 @@ def main():
             paragraph.text = "Nhóm [điền số nhóm] (tối đa 3 sinh viên)"
         elif "tháng [..] năm 20[..]" in paragraph.text:
             paragraph.text = "TP. Hồ Chí Minh, tháng [..] năm 20[..]"
+        elif paragraph.text.startswith("[TÊN ĐỀ TÀI"):
+            paragraph.text = "XÂY DỰNG ỨNG DỤNG XEM PHIM PHIMHAY BẰNG FLASK"
+        elif paragraph.text == "ĐỀ TÀI SỐ [...]:":
+            paragraph.text = "ĐỀ TÀI SỐ [điền theo danh sách được duyệt]:"
     # Update sample member cells while retaining the template's member table.
     if doc.tables:
         members = doc.tables[0]

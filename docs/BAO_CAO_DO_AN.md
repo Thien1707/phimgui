@@ -170,10 +170,10 @@ Hạn chế hiện tại là email cần SMTP, phát phim phụ thuộc khả n�
 ## Tài liệu tham khảo
 
 [1] M. Grinberg, *Flask Web Development: Developing Web Applications with Python*, 2nd ed. Sebastopol, CA: O'Reilly Media, 2018.  
-[2] Pallets Projects, “Flask Documentation.” [Truy cập: 24-11-2026].  
-[3] Flask-SQLAlchemy, “Flask-SQLAlchemy Documentation.” [Truy cập: 24-11-2026].  
-[4] Flask-WTF, “Flask-WTF Documentation.” [Truy cập: 24-11-2026].  
-[5] PhimAPI, “API phim.” [Truy cập: 24-11-2026].
+[2] Pallets Projects, “Flask Documentation.” [Truy cập: 30-11-2026].  
+[3] Flask-SQLAlchemy, “Flask-SQLAlchemy Documentation.” [Truy cập: 30-11-2026].  
+[4] Flask-WTF, “Flask-WTF Documentation.” [Truy cập: 30-11-2026].  
+[5] PhimAPI, “API phim.” [Truy cập: 30-11-2026].
 
 ## Phụ lục A Hướng dẫn chạy
 
