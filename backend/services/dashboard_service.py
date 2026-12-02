@@ -19,7 +19,9 @@ def overview() -> dict:
 
 def charts(days: int = 14) -> dict:
     days = min(30, max(1, days))
-    since = datetime.utcnow() - timedelta(days=days)
+    today = datetime.utcnow().date()
+    first_day = today - timedelta(days=days - 1)
+    since = datetime.combine(first_day, datetime.min.time())
     pipeline = [
         {"$match": {"created_at": {"$gte": since}}},
         {
@@ -33,7 +35,13 @@ def charts(days: int = 14) -> dict:
         {"$sort": {"_id": 1}},
     ]
     rows = list(MovieView.objects.aggregate(pipeline))
+    counts = {r["_id"]: r["count"] for r in rows}
+    views_by_day = []
+    for offset in range(days):
+        day = first_day + timedelta(days=offset)
+        day_key = day.isoformat()
+        views_by_day.append({"date": day_key, "count": counts.get(day_key, 0)})
     return {
-        "viewsByDay": [{"date": r["_id"], "count": r["count"]} for r in rows],
+        "viewsByDay": views_by_day,
         "recentLogs": ActivityLog.objects.order_by("-created_at").limit(10).count(),
     }
