@@ -1,0 +1,16 @@
+node:internal/fs/promises:1774
+  return await PromisePrototypeThen(
+         ^
+
+Error: EPERM: operation not permitted, link 'D:\PHIMHAY-GUI\docs\.PHIMHAY_Project_Presentation.pptx.4c47c799-b32a-48e6-a294-e509095e24f0.validated' -> 'D:\PHIMHAY-GUI\docs\PHIMHAY_Project_Presentation.pptx'
+    at async Object.link (node:internal/fs/promises:1774:10)
+    at async finalizePresentation (file:///C:/Users/Asus/.codex/plugins/cache/openai-primary-runtime/presentations/26.1130.11929/skills/presentations/container_tools/artifact_tool_utils.mjs:1188:5)
+    at async file:///D:/PHIMHAY-GUI/docs/.pptx-build/finalize.mjs:14:16 {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'link',
+  path: 'D:\\PHIMHAY-GUI\\docs\\.PHIMHAY_Project_Presentation.pptx.4c47c799-b32a-48e6-a294-e509095e24f0.validated',
+  dest: 'D:\\PHIMHAY-GUI\\docs\\PHIMHAY_Project_Presentation.pptx'
+}
+
+Node.js v24.22.3
