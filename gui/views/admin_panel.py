@@ -29,7 +29,15 @@ class AdminPanelFrame(ctk.CTkFrame):
     def _load_overview(self):
         try:
             o = api_client.api("GET", "/api/admin/dashboard/overview")
-            text = "\n".join(f"{k}: {v}" for k, v in o.items())
+            metrics = (
+                ("Người dùng", "users"),
+                ("Phim đã xem (không tính tập)", "moviesWatched"),
+                ("Phim đang hoạt động", "movies"),
+                ("Tổng phim đã thêm", "moviesTotal"),
+                ("Lượt xem hôm nay", "viewsToday"),
+                ("Phiên xem theo tập", "watchSessions"),
+            )
+            text = "\n".join(f"{label}: {o.get(key, 0):,}" for label, key in metrics)
             self.overview_lbl.configure(text=text)
         except api_client.ApiError as e:
             self.overview_lbl.configure(text=str(e))

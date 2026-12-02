@@ -9,6 +9,9 @@ def overview() -> dict:
         "users": User.objects.count(),
         "movies": Movie.objects(is_active=True).count(),
         "moviesTotal": Movie.objects.count(),
+        # WatchHistory stores one row per user, movie, and episode. Count distinct
+        # movie IDs so a series with many watched episodes is counted once.
+        "moviesWatched": len(WatchHistory.objects.distinct("movie_id")),
         "viewsToday": MovieView.objects(created_at__gte=today_start).count(),
         "watchSessions": WatchHistory.objects.count(),
     }
