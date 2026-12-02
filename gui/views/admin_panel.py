@@ -75,25 +75,10 @@ class AdminPanelFrame(ctk.CTkFrame):
                     side="left"
                 )
                 ctk.CTkButton(
-                    row, text="VIP", width=40, command=lambda i=mid: self._patch_movie(i, 1)
-                ).pack(side="right", padx=2)
-                ctk.CTkButton(
-                    row, text="Free", width=40, command=lambda i=mid: self._patch_movie(i, 0)
-                ).pack(side="right", padx=2)
-                ctk.CTkButton(
                     row, text="Xóa", width=40, fg_color="#7f1d1d", command=lambda i=mid: self._del_movie(i)
                 ).pack(side="right", padx=2)
         except api_client.ApiError as e:
             ctk.CTkLabel(self.movie_list, text=str(e)).pack(anchor="w")
-
-    def _patch_movie(self, movie_id, view_status):
-        try:
-            api_client.api(
-                "PATCH", f"/api/admin/movies/{movie_id}", json_body={"viewStatus": view_status}
-            )
-            self._load_movies()
-        except api_client.ApiError as e:
-            self.movie_msg.configure(text=str(e), text_color="#f87171")
 
     def _del_movie(self, movie_id):
         try:
@@ -128,9 +113,6 @@ class AdminPanelFrame(ctk.CTkFrame):
                 if u.get("banned"):
                     label += " [BANNED]"
                 ctk.CTkLabel(row, text=label, anchor="w").pack(side="left", padx=4)
-                ctk.CTkButton(row, text="VIP", width=36, command=lambda i=uid: self._vip_user(i)).pack(
-                    side="right", padx=2
-                )
                 if u.get("banned"):
                     ctk.CTkButton(
                         row, text="Mở", width=36, command=lambda i=uid: self._unban(i)
@@ -148,14 +130,6 @@ class AdminPanelFrame(ctk.CTkFrame):
 
     def _unban(self, uid):
         api_client.api("PATCH", f"/api/admin/users/{uid}/unban")
-        self._load_users()
-
-    def _vip_user(self, uid):
-        api_client.api(
-            "PATCH",
-            f"/api/admin/users/{uid}/vip",
-            json_body={"isVip": True, "days": 30},
-        )
         self._load_users()
 
     def _tab_settings(self, parent):

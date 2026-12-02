@@ -32,7 +32,6 @@
 | 5 | Lọc type/country/category | Query params | Combobox filters | **Must** |
 | 6 | Chi tiết phim | DB + phimapi episodes | PhimApiClient + DetailView | **Must** |
 | 7 | Xem phim (player) | React iframe embed | pywebview WatchView | **Must** |
-| 8 | VIP-only content | viewStatus=1 | Service `playback_access` | **Must** |
 | 9 | Lịch sử / continue | WatchHistory collection | MySQL + History/Home | **Must** |
 | 10 | Bình luận | Comment model | comments routes + UI panel | **Must** |
 | 11 | Đánh giá sao | Rating unique pair | ratings routes + stars widget | **Must** |
@@ -40,13 +39,11 @@
 | 13 | Admin sửa/xóa phim | PATCH/DELETE admin movies | AdminMoviesView | **Must** |
 | 14 | Category CRUD | Transaction Mongo | Junction table + admin UI | **Must** |
 | 15 | Gán series | seriesId updateMany | FK series_id + admin tool | **Should** |
-| 16 | Quản lý user | ban/role/vip/reset | AdminUsersView | **Must** |
 | 17 | Dashboard thống kê | Mongo aggregate | SQL aggregate + admin | **Should** |
 | 18 | Activity logs | ActivityLog | Bảng activity_logs + table UI | **Should** |
 | 19 | System settings | SystemSettings singleton | settings row + admin form | **Must** |
 | 20 | Maintenance mode | Middleware 503 | Flask before_request + GUI gate | **Must** |
 | 21 | Rate limit auth | express-rate-limit | Flask-Limiter | **Should** |
-| 22 | VNPay VIP | Redirect web + callback | Browser open + poll status | **Could** |
 | 23 | Swagger | swagger-ui-express | flasgger optional | **Could** |
 | 24 | Yêu thích | **Không tồn tại** | Bảng favorites P2 | **Could** |
 | 25 | Deploy Render/Vercel | Node monorepo | Desktop local + README | N/A (thay đổi) |
@@ -67,14 +64,12 @@ PHIMHAY-GUI/
 │   │   ├── comments.py
 │   │   ├── ratings.py
 │   │   ├── history.py
-│   │   ├── payment.py
 │   │   ├── settings.py
 │   │   └── admin/
 │   ├── services/
 │   │   ├── auth_service.py
 │   │   ├── movie_service.py
 │   │   ├── phimapi_client.py
-│   │   ├── vip_service.py
 │   │   ├── dashboard_service.py
 │   │   └── activity_log_service.py
 │   ├── repositories/
@@ -103,7 +98,6 @@ PHIMHAY-GUI/
 ├── tests/
 │   ├── test_auth.py
 │   ├── test_movies.py
-│   └── test_vip.py
 ├── docs/                      # deliverables planning
 ├── .env.example
 ├── requirements.txt
@@ -116,7 +110,7 @@ PHIMHAY-GUI/
 | Path | Vai trò |
 |------|---------|
 | `backend/routes` | HTTP layer, không business nặng |
-| `backend/services` | Rules: VIP, import, playback |
+| `backend/services` | Rules: playback, import, phim |
 | `backend/repositories` | SQL tái sử dụng |
 | `gui/views` | Một file ≈ một màn hình |
 | `database/` | DDL, không auto-run trong CI ban đầu |
@@ -127,7 +121,6 @@ PHIMHAY-GUI/
 |--------|-----|-------|
 | phimapi downtime/đổi API | Cao | Timeout, thông báo rõ; cache P2 |
 | Embed video trong Tk | Trung bình | pywebview; fallback browser |
-| VNPay sandbox desktop | Trung bình | Admin gán VIP; payment P2 |
 | 2 process Flask+GUI | Thấp | `run_desktop.py` tự spawn |
 | MySQL cài đặt sinh viên | Trung bình | README + Workbench screenshots |
 | M3U8/HLS codec | Trung bình | Dùng embed URL như web gốc |

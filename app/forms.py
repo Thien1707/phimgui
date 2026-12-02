@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import BooleanField, IntegerField, PasswordField, StringField, SubmitField, TextAreaField
+from wtforms import IntegerField, PasswordField, StringField, SubmitField, TextAreaField
 from wtforms.validators import DataRequired, Email, EqualTo, Length, NumberRange, Optional, Regexp
 
 
@@ -26,7 +26,6 @@ class MovieForm(FlaskForm):
     category = StringField("Thể loại", validators=[Optional(), Length(max=100)])
     poster_url = StringField("URL poster", validators=[Optional(), Length(max=2000)])
     description = TextAreaField("Mô tả", validators=[Optional(), Length(max=10000)])
-    is_vip = BooleanField("Chỉ dành cho VIP")
     submit = SubmitField("Lưu phim")
 
 

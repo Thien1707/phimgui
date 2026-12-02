@@ -14,7 +14,6 @@ def sign_token(user: User) -> str:
         "email": user.email,
         "role": user.role,
         "isAdmin": user.role == "admin",
-        "isVip": user.is_vip,
     }
     return jwt.encode(payload, current_app.config["JWT_SECRET"], algorithm="HS256")
 
@@ -75,8 +74,5 @@ def public_user(u: User) -> dict:
         "displayName": u.display_name,
         "role": u.role,
         "isAdmin": u.role == "admin",
-        "isVip": u.is_vip,
-        "vipExpiresAt": u.vip_expires_at.isoformat() if u.vip_expires_at else None,
-        "isUnlimitedVip": bool(u.is_unlimited_vip),
         "banned": bool(u.banned),
     }

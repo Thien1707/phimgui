@@ -16,9 +16,6 @@ CREATE TABLE IF NOT EXISTS users (
   date_of_birth DATE NULL,
   gender VARCHAR(32) NOT NULL DEFAULT '',
   role ENUM('user','moderator','admin') NOT NULL DEFAULT 'user',
-  is_vip TINYINT(1) NOT NULL DEFAULT 0,
-  vip_expires_at DATETIME NULL,
-  is_unlimited_vip TINYINT(1) NOT NULL DEFAULT 0,
   banned TINYINT(1) NOT NULL DEFAULT 0,
   last_login DATETIME NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -43,7 +40,6 @@ CREATE TABLE IF NOT EXISTS movies (
   country VARCHAR(255) NOT NULL DEFAULT '',
   series_id BIGINT UNSIGNED NULL,
   part_number INT NULL,
-  view_status TINYINT NOT NULL DEFAULT 0,
   comment_rating_policy ENUM('public','members') NOT NULL DEFAULT 'public',
   is_active TINYINT(1) NOT NULL DEFAULT 1,
   external_id VARCHAR(64) NOT NULL DEFAULT '',
@@ -112,20 +108,6 @@ CREATE TABLE IF NOT EXISTS watch_history (
   KEY idx_history_user_updated (user_id, updated_at),
   CONSTRAINT fk_history_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
   CONSTRAINT fk_history_movie FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE
-) ENGINE=InnoDB;
-
-CREATE TABLE IF NOT EXISTS payments (
-  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-  user_id BIGINT UNSIGNED NOT NULL,
-  txn_ref VARCHAR(64) NOT NULL,
-  amount INT NOT NULL,
-  status ENUM('pending','success','failed') NOT NULL DEFAULT 'pending',
-  vnp_response JSON NULL,
-  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (id),
-  UNIQUE KEY uq_payments_txn (txn_ref),
-  CONSTRAINT fk_payments_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS movie_views (

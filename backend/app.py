@@ -22,7 +22,6 @@ from backend.routes.categories import bp as categories_bp
 from backend.routes.comments import bp as comments_bp
 from backend.routes.history import bp as history_bp
 from backend.routes.movies import bp as movies_bp
-from backend.routes.payment import bp as payment_bp
 from backend.routes.ratings import bp as ratings_bp
 from backend.routes.settings import bp as settings_bp
 
@@ -47,8 +46,6 @@ def create_app(config_class=Config) -> Flask:
     app.register_blueprint(admin_settings_bp)
     app.register_blueprint(comments_bp)
     app.register_blueprint(ratings_bp)
-    app.register_blueprint(payment_bp)
-
     @app.before_request
     def _before():
         optional_auth()

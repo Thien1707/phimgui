@@ -47,7 +47,6 @@ Auth: `Authorization: Bearer <jwt>` (trừ endpoint public)
     "title": "...",
     "canWatch": true,
     "accessReason": "normal",
-    "viewStatus": 0,
     "series": [],
     "episodes": []
   }
@@ -88,15 +87,7 @@ Auth: `Authorization: Bearer <jwt>` (trừ endpoint public)
 | DELETE | `/api/history/{historyId}` | Yes |
 | DELETE | `/api/history` | Yes | Clear all |
 
-## 8. Payment (Should-have)
-
-| Method | Path | Auth |
-|--------|------|------|
-| POST | `/api/payment/vnpay-create` | Yes → `{ payUrl, txnRef }` |
-| GET | `/api/payment/vnpay-return` | No | VNPay callback (browser) |
-| GET | `/api/payment/status/{txnRef}` | Yes | **Mới** — GUI poll trạng thái |
-
-## 9. Admin (`/api/admin/*`, require admin)
+## 8. Admin (`/api/admin/*`, require admin)
 
 ### Users
 
@@ -109,7 +100,6 @@ Auth: `Authorization: Bearer <jwt>` (trừ endpoint public)
 | DELETE | `/api/admin/users/{id}` |
 | POST | `/api/admin/users/{id}/reset-password` |
 | PATCH | `/api/admin/users/{id}/role` |
-| PATCH | `/api/admin/users/{id}/vip` |
 
 ### Movies
 

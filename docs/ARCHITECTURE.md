@@ -33,9 +33,9 @@ flowchart TB
 |-----|-------------|
 | **GUI** | Hiển thị màn hình, validate form cơ bản, lưu token local, gọi HTTP API, loading/error states |
 | **Flask routes** | HTTP, auth decorator, parse JSON, status codes |
-| **services** | Nghiệp vụ: playback access, VIP, import phim, dashboard aggregates |
+| **services** | Nghiệp vụ: playback access, import phim, dashboard aggregates |
 | **repositories** | SQL thuần hoặc SQLAlchemy queries |
-| **MySQL** | Persistence users, movies, history, payments, logs |
+| **MySQL** | Persistence users, movies, history, logs |
 
 Flask **không** phục vụ static React; chỉ JSON API (+ optional Swagger).
 
@@ -79,8 +79,6 @@ Flask **không** phục vụ static React; chỉ JSON API (+ optional Swagger).
   JWT_SECRET=...
   DATABASE_URL=mysql+pymysql://user:pass@127.0.0.1:3306/phimhay_gui
   PHIMAPI_BASE=https://phimapi.com
-  VNP_* (optional)
-  VIP_DURATION_DAYS=30
 ```
 
 - Flask: `python-dotenv` load at startup.
@@ -112,16 +110,7 @@ Giữ service `PhimApiClient` (httpx) mirror `server/src/services/phimapi.js`:
 
 Timeout 25s, map lỗi 502 cho GUI.
 
-## 8. VNPay trên desktop (Should-have)
-
-1. GUI gọi `POST /api/payment/vnpay-create` → nhận `payUrl`.
-2. `webbrowser.open(payUrl)`.
-3. Return URL trỏ về Flask → redirect custom scheme hoặc trang `http://127.0.0.1:5000/payment/success` hiển thị "Quay lại app".
-4. GUI poll `GET /api/auth/me` hoặc `GET /api/payment/status/{txnRef}` (endpoint bổ sung) để refresh VIP.
-
-Nếu sandbox VNPay phức tạp: **admin gán VIP** đủ cho demo (FR-07 vẫn đạt).
-
-## 9. Khởi chạy (dev)
+## 8. Khởi chạy (dev)
 
 ```text
 # Terminal 1

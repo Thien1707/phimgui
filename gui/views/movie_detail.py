@@ -113,7 +113,7 @@ class MovieDetailFrame(ctk.CTkScrollableFrame):
         elif not m.get("canWatch"):
             ctk.CTkLabel(
                 info,
-                text=f"Cần đăng nhập hoặc VIP để xem ({m.get('accessReason')})",
+                text="Đăng nhập để xem phim.",
                 text_color="#fbbf24",
                 wraplength=480,
                 justify="left",

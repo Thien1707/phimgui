@@ -52,10 +52,10 @@ App (CTk)
 
 ### 3.5 Movie Detail (`MovieDetailView`)
 
-| Thành phần | Poster, title, mô tả, series tabs, trailer link, VIP badge |
+| Thành phần | Poster, title, mô tả, series tabs, trailer link |
 | API | `GET /api/movies/{slug}` |
 | Comments/Ratings | Panel phụ, lazy load |
-| Nút | "Xem phim" → WatchView nếu `canWatch`; else dialog đăng nhập/VIP |
+| Nút | "Xem phim" → WatchView nếu đã đăng nhập; khách được yêu cầu đăng nhập |
 
 ### 3.6 Watch (`WatchView`)
 
@@ -74,38 +74,33 @@ App (CTk)
 | API | GET/PUT `/api/auth/me` |
 | Fields | displayName, email, phone, DOB, gender, đổi mật khẩu |
 
-### 3.9 VIP (`VipView`) — Should-have
-
-| API | `POST /api/payment/vnpay-create` → mở browser |
-| Fallback | Hướng dẫn liên hệ admin nếu VNPay chưa cấu hình |
-
-### 3.10 Admin Dashboard (`AdminDashboardView`)
+### 3.9 Admin Dashboard (`AdminDashboardView`)
 
 | API | overview + charts |
 | Widgets | Stat cards (CTk), biểu đồ đơn giản (matplotlib embedded hoặc bảng số) |
 
-### 3.11 Admin Content — Movies (`AdminMoviesView`)
+### 3.10 Admin Content — Movies (`AdminMoviesView`)
 
-| Chức năng | List, import slug, toggle active/VIP view, sửa title/content |
+| Chức năng | List, import slug, toggle active, sửa title/content |
 | API | `/api/admin/movies`, `/api/movies/meta/phimapi-new` |
 | UX | Dialog import, confirm delete |
 
-### 3.12 Admin Categories (`AdminCategoriesView`)
+### 3.11 Admin Categories (`AdminCategoriesView`)
 
 | API | CRUD `/api/categories` |
 | UX | Multi-select phim (search local list admin movies) |
 
-### 3.13 Admin Users (`AdminUsersView`)
+### 3.12 Admin Users (`AdminUsersView`)
 
 | API | admin users endpoints |
-| UX | Ban, role combobox, reset password modal, VIP dates |
+| UX | Ban, role combobox, reset password modal |
 
-### 3.14 Admin Logs (`AdminLogsView`)
+### 3.13 Admin Logs (`AdminLogsView`)
 
 | API | `GET /api/admin/logs` |
 | UX | Table + filter action |
 
-### 3.15 Admin Settings (`AdminSettingsView`)
+### 3.14 Admin Settings (`AdminSettingsView`)
 
 | API | GET/PUT settings |
 | Fields | maintenance, registration, comments, site name |
@@ -115,7 +110,7 @@ App (CTk)
 | Role | Menu hiển thị |
 |------|----------------|
 | Guest | Home, Browse, Login |
-| User | + History, Profile, VIP |
+| User | + History, Profile |
 | Admin | + Admin submenu (Dashboard, Movies, Categories, Users, Logs, Settings) |
 
 Maintenance: `GET /api/settings/public` → nếu bật và không admin → màn hình Maintenance.
@@ -137,7 +132,6 @@ Maintenance: `GET /api/settings/public` → nếu bật và không admin → mà
 | > Trang chủ      |                           |
 | > Tìm kiếm       |                           |
 | > Lịch sử        |                           |
-| > VIP            |                           |
 | > Admin *        |                           |
 |                  |                           |
 | [User menu]      |                           |

@@ -47,7 +47,7 @@ PHIMHAY/
         ├── services/     # phimapi, dashboard, settings, activity log...
         ├── middleware/   # auth, rbac, rate limit, maintenance, validate
         ├── validators/   # Joi schemas
-        └── utils/        # vnpay, requestMeta
+        └── utils/        # request metadata and shared helpers
 ```
 
 ## 3. Luồng nghiệp vụ cốt lõi
@@ -58,10 +58,9 @@ PHIMHAY/
 - User xem danh sách từ DB (`isActive: true`), lọc theo `type`, `country`, `category`.
 - **Tập phim / link phát không lưu trong MongoDB** — khi xem chi tiết, backend gọi `GET phimapi.com/phim/{slug}` và trả `episodes` (server_name, link_embed, link_m3u8).
 
-### 3.2 Phân quyền xem phim
+### 3.2 Quyền xem phim
 
-- `viewStatus`: `0` = user đăng nhập thường + VIP; `1` = chỉ VIP (hoặc admin).
-- Guest: `canWatch: false` trên API detail; frontend yêu cầu đăng nhập.
+- Phim có thể xem sau khi đăng nhập; khách được yêu cầu đăng nhập.
 
 ### 3.3 Auth
 
@@ -71,27 +70,21 @@ PHIMHAY/
 - Bootstrap admin: header `x-admin-secret` khớp `INITIAL_ADMIN_SECRET` khi đăng ký.
 - Khóa tài khoản: `banned`.
 
-### 3.4 VIP & thanh toán
-
-- User gọi `POST /api/payment/vnpay-create` → redirect URL VNPay.
-- Callback `GET /api/payment/vnpay-return` → cập nhật Payment, gán VIP (`VIP_DURATION_DAYS`).
-- Admin có thể gán VIP thủ công qua API users.
-
-### 3.5 Tương tác xã hội
+### 3.4 Tương tác xã hội
 
 - Bình luận và đánh giá (1–5 sao) theo `movieId`.
 - Chính sách `commentRatingPolicy`: `public` | `members`.
 - Global toggle `commentsEnabled` trong SystemSettings.
 
-### 3.6 Lịch sử xem
+### 3.5 Lịch sử xem
 
 - Lưu `userId`, `movieId`, `episode`, `currentTime` (giây).
 - Continue watching: gom theo `seriesId` hoặc từng phim, lấy bản ghi mới nhất.
 
-### 3.7 Admin
+### 3.6 Admin
 
 - Dashboard thống kê + biểu đồ (Recharts trên client).
-- Quản lý user (ban, role, reset password, VIP).
+- Quản lý user (ban, role, reset password).
 - Import/sửa/xóa phim, gán series, gán category.
 - Activity logs, system settings (maintenance, registration, banners...).
 
@@ -99,13 +92,12 @@ PHIMHAY/
 
 | Collection | Mục đích chính |
 |------------|----------------|
-| User | email, passwordHash, displayName, role, VIP, banned |
-| Movie | slug, title, poster, categoryIds[], seriesId, viewStatus, viewCount |
+| User | email, passwordHash, displayName, role, banned |
+| Movie | slug, title, poster, categoryIds[], seriesId, viewCount |
 | Category | name, displayName, movieIds[] (đồng bộ hai chiều với Movie.categoryIds) |
 | Comment | movieId, userId, body |
 | Rating | movieId, userId, stars (unique cặp) |
 | WatchHistory | userId, movieId, episode, currentTime |
-| Payment | txnRef, amount, status, vnpResponse |
 | MovieView | log lượt xem + tăng viewCount |
 | ActivityLog | audit hành động |
 | SystemSettings | siteName, maintenance, registration, comments, emailConfig, API keys |
@@ -120,7 +112,6 @@ PHIMHAY/
 - `/api/categories` — CRUD (admin cho write)
 - `/api/comments`, `/api/ratings`
 - `/api/history` — CRUD lịch sử
-- `/api/payment` — VNPay
 - `/api/settings/public`
 - `/api/admin/*` — users, dashboard, logs, settings, movies import
 - Swagger UI (một phần API category/series)
@@ -133,14 +124,13 @@ PHIMHAY/
 | `/login`, `/register` | Auth |
 | `/phim/:slug` | Chi tiết, trailer, series parts, comments/ratings |
 | `/xem-phim/:slug` | Player iframe embed, chọn server/tập, lưu history |
-| `/vip`, `/payment/return` | Mua VIP VNPay |
 | `/profile` | Hồ sơ |
 | `/watch-history` | Lịch sử xem |
 | `/admin/*` | Dashboard, users, logs, settings, content (import phim, category) |
 
 ## 7. Thư viện & biến môi trường
 
-**Server** (`server/.env.example`): `MONGODB_URI`, `JWT_SECRET`, `PORT`, `PHIMAPI_BASE`, `CLIENT_URL`, `INITIAL_ADMIN_SECRET`, `VNP_*`, `VIP_DURATION_DAYS`.
+**Server** (`server/.env.example`): `MONGODB_URI`, `JWT_SECRET`, `PORT`, `PHIMAPI_BASE`, `CLIENT_URL`, `INITIAL_ADMIN_SECRET`.
 
 **Client**: `VITE_API_URL` (tùy chọn).
 
@@ -165,7 +155,7 @@ PHIMHAY/
 | Chi tiết + tập từ phimapi | Có |
 | Bình luận / đánh giá | Có |
 | Lịch sử xem / continue | Có |
-| VIP + VNPay | Có |
+| Quyền xem VIP / VNPay | Đã gỡ; phim xem được sau khi đăng nhập |
 | Yêu thích | **Không có** |
 | Lưu tập phim trong DB | **Không** (proxy phimapi) |
 | Email gửi thật | Cấu hình trong settings, **chưa thấy service gửi mail** |

@@ -2,7 +2,6 @@ from flask import Blueprint, g, jsonify, request
 
 from backend.middleware.auth import require_admin
 from backend.models import Movie
-from backend.models.movie import VIEW_NORMAL, VIEW_VIP
 from backend.services.activity_log_service import log_activity
 from backend.services.phimapi_client import PhimApiError, fetch_movie_by_slug
 from backend.utils.mongo import parse_object_id
@@ -17,7 +16,6 @@ def _admin_movie_doc(m: Movie) -> dict:
         "partNumber": m.part_number,
         "slug": m.slug,
         "title": m.title,
-        "viewStatus": m.view_status,
         "commentRatingPolicy": m.comment_rating_policy,
         "isActive": m.is_active,
         "content": m.content or "",
@@ -58,7 +56,6 @@ def import_movie():
         type=m.get("type") or "",
         content=m.get("content") or "",
         country=country,
-        view_status=VIEW_NORMAL,
         comment_rating_policy="public",
         external_id=str(m.get("_id") or ""),
     )
@@ -84,11 +81,6 @@ def patch_movie(movie_id: str):
     if not movie:
         return jsonify({"error": "Không tìm thấy"}), 404
     data = request.get_json(silent=True) or {}
-    if "viewStatus" in data:
-        vs = int(data["viewStatus"])
-        if vs not in (VIEW_NORMAL, VIEW_VIP):
-            return jsonify({"error": "viewStatus không hợp lệ (0 hoặc 1)"}), 400
-        movie.view_status = vs
     if "commentRatingPolicy" in data:
         if data["commentRatingPolicy"] not in ("public", "members"):
             return jsonify({"error": "commentRatingPolicy: public | members"}), 400

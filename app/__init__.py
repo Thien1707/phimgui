@@ -52,7 +52,6 @@ def create_app(test_config=None):
     from backend.routes.comments import bp as api_comments_bp
     from backend.routes.history import bp as api_history_bp
     from backend.routes.movies import bp as api_movies_bp
-    from backend.routes.payment import bp as api_payment_bp
     from backend.routes.ratings import bp as api_ratings_bp
     from backend.routes.settings import bp as api_settings_bp
 
@@ -61,7 +60,6 @@ def create_app(test_config=None):
         (api_categories_bp, None), (api_history_bp, None), (api_admin_movies_bp, None),
         (api_admin_users_bp, None), (api_dashboard_bp, None), (api_logs_bp, None),
         (api_admin_settings_bp, None), (api_comments_bp, None), (api_ratings_bp, None),
-        (api_payment_bp, None),
     ]
     for blueprint, name in api_blueprints:
         options = {"name": name} if name else {}

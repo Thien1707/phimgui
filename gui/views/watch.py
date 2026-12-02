@@ -415,7 +415,7 @@ class WatchFrame(ctk.CTkFrame):
 
         if not stream_url and not embed_url:
             self.error_lbl.configure(
-                text="Không có nguồn phát cho tập này. Thử tập khác hoặc kiểm tra quyền xem (VIP/đăng nhập)."
+                text="Không có nguồn phát cho tập này. Thử tập khác hoặc kiểm tra kết nối."
             )
             return
 

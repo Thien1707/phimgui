@@ -52,7 +52,7 @@ Nhóm cập nhật thông tin thật và tổng mức đóng góp 100% trước 
 |---|---|
 | Khách | Xem danh sách phim, tìm kiếm, chuyển trang, xem chi tiết; đăng ký và đăng nhập |
 | Thành viên | Đăng xuất, bình luận, gọi nguồn phim và lưu lịch sử bắt đầu xem |
-| Quản trị | Thêm, sửa, xóa phim; đánh dấu nội dung VIP; xem danh mục như người dùng |
+| Quản trị | Thêm, sửa, xóa phim; xem danh mục như người dùng |
 | Tích hợp | Đọc JSON từ phimapi.com; cung cấp `/api/movies` với tìm kiếm và phân trang |
 
 Luồng chính: khách mở danh mục → tìm phim hoặc chuyển trang → mở chi tiết → đăng nhập → gọi dữ liệu tập phim từ phimapi → xem nội dung nhúng. Quản trị viên đăng nhập → tạo hoặc sửa thông tin phim → dữ liệu được ghi vào cơ sở dữ liệu SQLAlchemy. Các thao tác thay đổi trạng thái dùng POST và form có CSRF.
@@ -64,7 +64,7 @@ Phiên bản web có bốn model chính trong `app/models.py`.
 | Model | Cột chính | Khóa và quan hệ |
 |---|---|---|
 | User | id, username, email, password_hash, role, created_at | id PK; username và email unique; 1–n Comment, WatchHistory |
-| Movie | id, slug, title, origin_name, description, poster_url, year, category, is_vip, is_active | id PK; slug unique; 1–n Comment, WatchHistory |
+| Movie | id, slug, title, origin_name, description, poster_url, year, category, is_active | id PK; slug unique; 1–n Comment, WatchHistory |
 | Comment | id, body, created_at, user_id, movie_id | id PK; FK tới User và Movie |
 | WatchHistory | id, watched_at, user_id, movie_id | id PK; FK tới User và Movie |
 
@@ -104,7 +104,7 @@ Chạy trên Windows: tạo virtual environment, cài `pip install -r requiremen
 
 `auth` tiếp nhận GET để hiển thị form và POST để kiểm tra dữ liệu. Sau đăng nhập thành công, Flask-Login quản lý phiên và nạp User từ database. Route quản trị kiểm tra role trước các thao tác CRUD. `catalog.index` lọc `title` hoặc `origin_name`, sau đó dùng phân trang SQLAlchemy với 12 bản ghi mỗi trang. Route `/api/movies` trả `items` cùng thông tin trang dưới dạng JSON. Các thay đổi dữ liệu đi qua POST; CSRFProtect được bật cho form.
 
-`movies.detail` tải Movie và Comment liên quan. `movies.watch` yêu cầu đăng nhập, gọi phimapi, ghi WatchHistory và hiển thị URL embed nếu API trả về. Route tạo, sửa, xóa phim giới hạn cho role admin. Trường `is_vip` được lưu và hiển thị nhãn; kiểm soát quyền VIP chưa được áp dụng cho phiên bản web.
+`movies.detail` tải Movie và Comment liên quan. `movies.watch` yêu cầu đăng nhập, gọi phimapi, ghi WatchHistory và hiển thị URL embed nếu API trả về. Route tạo, sửa, xóa phim giới hạn cho role admin. Tính năng VIP đã được gỡ; người dùng đăng nhập có thể xem các phim.
 
 ### 3.3 Templates với Jinja2
 
@@ -128,7 +128,7 @@ Hàm `fetch_phimapi()` tạo HTTP Request bằng `urllib.request`, đặt header
 
 ### 3.8 Chức năng mở rộng
 
-Ứng dụng lưu lịch sử bắt đầu xem, bình luận, gắn nhãn VIP, nhúng trình phát và có REST API. Catalog dùng MongoDB chung; web đồng bộ thay đổi từ desktop trong các lần tải dữ liệu và tự kiểm tra trang danh mục định kỳ. Import bằng slug lấy metadata tự động; sửa/xóa ở web được ghi vào MongoDB để desktop thấy thay đổi. Repo còn có bản desktop với VNPay, đánh giá sao, lịch sử chi tiết và quản trị users/settings/logs. Hướng phát triển web gồm kiểm soát quyền VIP, đánh giá sao, dashboard và migration.
+Ứng dụng lưu lịch sử bắt đầu xem, bình luận, nhúng trình phát và có REST API. Catalog dùng MongoDB chung; web đồng bộ thay đổi từ desktop trong các lần tải dữ liệu và tự kiểm tra trang danh mục định kỳ. Import bằng slug lấy metadata tự động; sửa/xóa ở web được ghi vào MongoDB để desktop thấy thay đổi. Repo còn có bản desktop với đánh giá sao, lịch sử chi tiết và quản trị users/settings/logs. Hướng phát triển web gồm đánh giá sao, dashboard và migration.
 
 ## 4. Kết quả và kiểm thử
 
@@ -165,7 +165,7 @@ Chưa chạy kiểm thử tự động hoặc kiểm thử end-to-end trên trì
 
 Đề tài giữ nguyên chủ đề xem phim và hiện có hai trải nghiệm: ứng dụng desktop/API cũ và web app Flask đáp ứng cấu trúc của mẫu học phần. Web app đã có app factory, blueprints, Jinja2, Flask-WTF, SQLAlchemy, Flask-Login, Flask-Mail, CRUD phim, tìm kiếm, phân trang, bình luận, lịch sử và tích hợp JSON/API ngoài. Do chưa chạy kiểm thử trong lần chỉnh sửa này, báo cáo không kết luận các luồng đã đạt; nhóm cần cài gói, chạy ứng dụng, bổ sung ảnh chụp và ghi kết quả thật vào bảng kiểm thử.
 
-Hạn chế hiện tại là email cần SMTP, phát phim phụ thuộc khả năng truy cập phimapi.com, kiểm soát VIP chưa nối vào web và chưa có migration schema. Hướng phát triển gồm thêm xác minh email/reset mật khẩu, quyền xem VIP và đánh giá sao, import phim bằng slug, migration Alembic, triển khai HTTPS và kiểm thử API/UI trên môi trường độc lập.
+Hạn chế hiện tại là email cần SMTP, phát phim phụ thuộc khả năng truy cập phimapi.com và chưa có migration schema. Hướng phát triển gồm thêm xác minh email/reset mật khẩu, đánh giá sao, import phim bằng slug, migration Alembic, triển khai HTTPS và kiểm thử API/UI trên môi trường độc lập.
 
 ## Tài liệu tham khảo
 

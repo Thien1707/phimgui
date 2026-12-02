@@ -10,10 +10,6 @@ from mongoengine import (
     StringField,
 )
 
-VIEW_NORMAL = 0
-VIEW_VIP = 1
-
-
 class Movie(Document):
     meta = {
         "collection": "movies",
@@ -31,7 +27,8 @@ class Movie(Document):
     country = StringField(max_length=255, default="")
     series_id = ObjectIdField(null=True)
     part_number = IntField(null=True)
-    view_status = IntField(default=VIEW_NORMAL)
+    # Legacy field retained for existing MongoDB documents; playback ignores it.
+    view_status = IntField(default=0)
     comment_rating_policy = StringField(
         max_length=32, choices=("public", "members"), default="public"
     )

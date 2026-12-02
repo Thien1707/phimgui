@@ -1,11 +1,9 @@
 import secrets
-from datetime import datetime, timedelta
 
 import bcrypt
 from flask import Blueprint, g, jsonify, request
 from mongoengine.queryset.visitor import Q
 
-from backend.config import Config
 from backend.middleware.auth import public_user, require_admin
 from backend.models import User
 from backend.services.activity_log_service import log_activity
@@ -124,25 +122,5 @@ def set_role(user_id: str):
     if role not in ("user", "moderator", "admin"):
         return jsonify({"error": "role: user | moderator | admin"}), 400
     u.role = role
-    u.save()
-    return jsonify({"user": _user_admin_doc(u)})
-
-
-@bp.patch("/<user_id>/vip")
-@require_admin
-def set_vip(user_id: str):
-    u = _load_user(user_id)
-    if not u:
-        return jsonify({"error": "Không tìm thấy"}), 404
-    data = request.get_json(silent=True) or {}
-    is_vip = bool(data.get("isVip", True))
-    u.is_vip = is_vip
-    u.is_unlimited_vip = bool(data.get("isUnlimitedVip", False))
-    days = int(data.get("days", Config.VIP_DURATION_DAYS))
-    if is_vip and not u.is_unlimited_vip:
-        u.vip_expires_at = datetime.utcnow() + timedelta(days=max(1, days))
-    elif not is_vip:
-        u.vip_expires_at = None
-        u.is_unlimited_vip = False
     u.save()
     return jsonify({"user": _user_admin_doc(u)})

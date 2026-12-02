@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from mongoengine import DateTimeField, DictField, Document, IntField, ObjectIdField, StringField
+from mongoengine import DateTimeField, Document, IntField, ObjectIdField, StringField
 
 
 class WatchHistory(Document):
@@ -37,24 +37,3 @@ class MovieView(Document):
     movie_id = ObjectIdField(required=True)
     ip_address = StringField(max_length=45, default="")
     created_at = DateTimeField(default=datetime.utcnow)
-
-
-class Payment(Document):
-    meta = {
-        "collection": "payments",
-        "indexes": [{"fields": ["txn_ref"], "unique": True}, "user_id"],
-    }
-
-    user_id = ObjectIdField(required=True)
-    txn_ref = StringField(required=True, unique=True, max_length=64)
-    amount = IntField(required=True)
-    status = StringField(
-        max_length=32, choices=("pending", "success", "failed"), default="pending"
-    )
-    vnp_response = DictField(null=True)
-    created_at = DateTimeField(default=datetime.utcnow)
-    updated_at = DateTimeField(default=datetime.utcnow)
-
-    def save(self, *args, **kwargs):
-        self.updated_at = datetime.utcnow()
-        return super().save(*args, **kwargs)

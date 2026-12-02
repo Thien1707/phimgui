@@ -38,14 +38,11 @@ erDiagram
 | date_of_birth | DATE NULL | |
 | gender | VARCHAR(32) DEFAULT '' | |
 | role | ENUM('user','moderator','admin') DEFAULT 'user' | |
-| is_vip | TINYINT(1) DEFAULT 0 | |
-| vip_expires_at | DATETIME NULL | |
-| is_unlimited_vip | TINYINT(1) DEFAULT 0 | |
 | banned | TINYINT(1) DEFAULT 0 | |
 | last_login | DATETIME NULL | |
 | created_at, updated_at | DATETIME | |
 
-**Index:** `(role)`, `(banned)`, `(is_vip, vip_expires_at)`.
+**Index:** `(role)`, `(banned)`.
 
 ### 3.2 `movies`
 
@@ -63,7 +60,6 @@ erDiagram
 | country | VARCHAR(255) DEFAULT '' | |
 | series_id | BIGINT NULL FK → movies.id | phim gốc series |
 | part_number | INT NULL | |
-| view_status | TINYINT DEFAULT 0 | 0 normal, 1 VIP only |
 | comment_rating_policy | ENUM('public','members') DEFAULT 'public' | |
 | is_active | TINYINT(1) DEFAULT 1 | |
 | external_id | VARCHAR(64) DEFAULT '' | id phimapi |

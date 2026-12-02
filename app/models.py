@@ -33,7 +33,6 @@ class Movie(db.Model):
     poster_url = db.Column(db.Text, default="")
     year = db.Column(db.Integer)
     category = db.Column(db.String(100), default="")
-    is_vip = db.Column(db.Boolean, nullable=False, default=False)
     is_active = db.Column(db.Boolean, nullable=False, default=True)
     created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
 

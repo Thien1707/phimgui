@@ -79,7 +79,6 @@ def sync_desktop_movies():
             movie.category = ", ".join(
                 filter(None, (category_names.get(str(cid), "") for cid in category_ids))
             )
-            movie.is_vip = row.get("view_status", 0) == 1
             movie.is_active = row.get("is_active", True) is not False
 
         # The desktop admin currently deletes Mongo documents physically.
@@ -134,7 +133,6 @@ def save_web_movie_to_desktop(movie, api_data=None):
             "poster_url": movie.poster_url or "",
             "year": movie.year,
             "category_ids": category_ids,
-            "view_status": 1 if movie.is_vip else 0,
             "is_active": movie.is_active,
             "updated_at": datetime.utcnow(),
         }

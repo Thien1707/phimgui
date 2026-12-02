@@ -25,8 +25,3 @@ class Config:
     PHIMAPI_BASE = os.environ.get("PHIMAPI_BASE", "https://phimapi.com").rstrip("/")
     INITIAL_ADMIN_SECRET = os.environ.get("INITIAL_ADMIN_SECRET", "")
     PORT = int(os.environ.get("PORT", "5000"))
-    VIP_DURATION_DAYS = int(os.environ.get("VIP_DURATION_DAYS", "30"))
-    VNP_TMN_CODE = os.environ.get("VNP_TMN_CODE", "")
-    VNP_HASH_SECRET = os.environ.get("VNP_HASH_SECRET", "")
-    VNP_URL = os.environ.get("VNP_URL", "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html")
-    VNP_VIP_AMOUNT = int(os.environ.get("VNP_VIP_AMOUNT", "100000"))

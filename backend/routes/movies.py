@@ -3,10 +3,9 @@ from mongoengine.queryset.visitor import Q
 
 from backend.middleware.auth import optional_auth, require_admin
 from backend.models import Category, Movie
-from backend.models.movie import VIEW_NORMAL, VIEW_VIP
 from backend.services.activity_log_service import log_activity
 from backend.services.phimapi_client import PhimApiError, fetch_movie_by_slug, fetch_new_movies
-from backend.services.vip_service import playback_access
+from backend.services.playback_access import playback_access
 from backend.utils.mongo import parse_object_id
 
 bp = Blueprint("movies", __name__, url_prefix="/api/movies")
@@ -23,7 +22,6 @@ def _movie_list_item(m: Movie) -> dict:
         "year": m.year,
         "type": m.type or "",
         "country": m.country or "",
-        "viewStatus": m.view_status,
         "commentRatingPolicy": m.comment_rating_policy,
     }
 
@@ -202,7 +200,7 @@ def movie_detail(slug: str):
         return jsonify({"error": "Không có phim trong hệ thống"}), 404
 
     user = getattr(g, "user", None)
-    access = playback_access(user, movie)
+    access = playback_access(user)
 
     series_parts = []
     if movie.series_id:
@@ -230,7 +228,6 @@ def movie_detail(slug: str):
         "year": movie.year,
         "type": movie.type or "",
         "content": movie.content or "",
-        "viewStatus": movie.view_status,
         "commentRatingPolicy": movie.comment_rating_policy,
         "canWatch": access["canWatch"],
         "accessReason": access["reason"],

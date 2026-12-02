@@ -58,8 +58,6 @@ class PosterCard(ctk.CTkFrame):
         self._overlay.bind("<Button-1>", self._on_click)
 
         title = (movie.get("title") or "")[:42]
-        if movie.get("viewStatus") == 1:
-            title += " · VIP"
         self.title_lbl = ctk.CTkLabel(
             self, text=title, wraplength=poster_size[0] + 8, font=ctk.CTkFont(size=12)
         )

@@ -126,29 +126,6 @@ def profile():
     return render_template("catalog/profile.html", user=user)
 
 
-@bp.get("/vip")
-@login_required
-def vip():
-    return render_template("catalog/vip.html", user=api_call("GET", "/api/auth/me"))
-
-
-@bp.post("/vip/checkout")
-@login_required
-def vip_checkout():
-    try:
-        result = api_call("POST", "/api/payment/vnpay-create", data={})
-        return redirect(result.get("payUrl") or result.get("paymentUrl") or result.get("url") or url_for("movies.vip"))
-    except BackendAPIError as exc:
-        flash(str(exc), "error")
-        return redirect(url_for("movies.vip"))
-
-
-@bp.get("/payment/return")
-def payment_return():
-    return render_template("catalog/payment_return.html", success=request.args.get("success") == "1",
-                           code=request.args.get("code", "—"))
-
-
 @bp.get("/admin/movies/new")
 @admin_required
 def create_movie():
@@ -256,7 +233,7 @@ def admin_delete_category(category_id):
 @admin_required
 def admin_update_movie(movie_id):
     data = {"title": request.form.get("title", ""), "content": request.form.get("content", ""),
-            "viewStatus": int(request.form.get("viewStatus", 0)), "commentRatingPolicy": request.form.get("commentRatingPolicy", "public"),
+            "commentRatingPolicy": request.form.get("commentRatingPolicy", "public"),
             "isActive": request.form.get("isActive") == "1"}
     try:
         api_call("PATCH", f"/api/admin/movies/{movie_id}", data=data)
@@ -299,10 +276,6 @@ def admin_user_action(user_id, action):
             api_call("PATCH", f"/api/admin/users/{user_id}/ban")
         elif action == "unban":
             api_call("PATCH", f"/api/admin/users/{user_id}/unban")
-        elif action == "vip":
-            api_call("PATCH", f"/api/admin/users/{user_id}/vip", data={"isVip": True, "days": 30})
-        elif action == "revoke-vip":
-            api_call("PATCH", f"/api/admin/users/{user_id}/vip", data={"isVip": False})
         elif action == "reset-password":
             result = api_call("POST", f"/api/admin/users/{user_id}/reset-password")
             flash(f"Mật khẩu tạm thời: {result.get('temporaryPassword', '')}", "success")

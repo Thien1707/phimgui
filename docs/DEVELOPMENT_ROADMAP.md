@@ -47,7 +47,6 @@
 3. Categories, comments, ratings  
 4. History + movie views  
 5. Admin + settings + logs + dashboard  
-6. Payment (optional)
 
 **Ước lượng:** 1–2 tuần
 
@@ -76,7 +75,7 @@
 
 | Loại | Công cụ |
 |------|---------|
-| Unit | pytest — services (VIP logic, playback access) |
+| Unit | pytest — playback access |
 | API | pytest + Flask test client |
 | DB | fixture MySQL test schema hoặc SQLite dev-only *không thay production* |
 | GUI | manual test checklist + optional pytest-qt later |
@@ -124,7 +123,6 @@ gantt
 | T-01 | Register duplicate email → 409 |
 | T-02 | Login banned → 403 |
 | T-03 | Guest GET movie detail → canWatch false, no episodes |
-| T-04 | VIP movie + non-VIP user → blocked |
 | T-05 | Import duplicate slug → 409 |
 | T-06 | Category assign sync junction table |
 | T-07 | History upsert same episode updates time |
